@@ -4,7 +4,7 @@ Before contributing, please see the [Buildling](./Building) wiki page if you sti
 
 ## Features
 
-If you have an idea but do not have the time or ability to implement it, please see the [Feature Requests](./Feature Requests) wiki page for more information on how to do so.
+If you have an idea but do not have the time or ability to implement it, please see the [Feature Requests](./Feature%20Requests) wiki page for more information on how to do so.
 
 Before you go on and implement your feature, ask yourself **who needs it** first. If it's a niche feature, it won't be likely to be accepted and merged.
 
@@ -18,4 +18,4 @@ Submit a [Pull Request](https://github.com/ronhombre/KyberKotlin/pulls) with you
 
 ## Security Contribution
 
-Please see the [Security Contribution](./Security Contribution) wiki page.
+Please see the [Security Contribution](./Security%20Contribution) wiki page.

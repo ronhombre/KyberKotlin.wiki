@@ -50,11 +50,11 @@ KyberKotlin may seem like a simple and small library, but it deals with security
 
 As its own repository, KyberKotlin has its own rules regarding contribution. These rules may not be strictly implemented, but its best if everyone abides by them in order to keep the codebase clean and maintainable for the foreseeable future.
 
-### [Security Contribution](./Security Contribution)
+### [Security Contribution](./Security%20Contribution)
 
 Coders are humans. We make mistakes. It's inevitable that all codebases will experience its fair share of security-related problems the bigger it grows and the more sensitive it works. Please follow the guidelines on privately reporting security-related problems in order to speed up its resolution.
 
-### [Feature Requests](./Feature Requests)
+### [Feature Requests](./Feature%20Requests)
 
 If you have a neat idea and think KyberKotlin needs to have it, don't be afraid to create a discussion post.
 
