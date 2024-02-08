@@ -1,5 +1,19 @@
 # Changelog
 
+* Update is from the master branch unless it has the suffix 'standard'
+
+## v0.4.0
+
+* Edited some comments.
+* Improved benchmarks.
+* Added new test cases.
+* Montgomery Forms and Montgomery Reduction.
+* Barrett Reduction.
+* Zetas now in Montgomery Form.
+* Optimized single bit decompress.
+* Negated Q_INV constant.
+* More constants
+
 ## v0.3.1-standard
 
 * Branchless code where it mattered.
