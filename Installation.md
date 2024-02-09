@@ -6,13 +6,15 @@ As a Kotlin Multiplatform(KMM) library, KyberKotlin has many ways it can be inst
 
 **Requirements: JAVA 8+**
 
+NOTE: if _implementation_ does not work, replace with _compile_.
+
 ### Gradle through Maven
 
 `build.gradle`
 
 ```groovy
 dependencies {
-    implementation 'asia.hombre:kyber:0.4.3'
+    implementation 'asia.hombre:kyber:0.4.4'
 }
 ```
 
@@ -22,7 +24,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("asia.hombre:kyber:0.4.3")
+    implementation("asia.hombre:kyber:0.4.4")
 }
 ```
 
@@ -62,7 +64,7 @@ Download a JAR file from [Releases](https://github.com/ronhombre/KyberKotlin/rel
 <dependency>
     <groupId>asia.hombre</groupId>
     <artifactId>kyber</artifactId>
-    <version>0.4.3</version>
+    <version>0.4.4</version>
 </dependency>
 ```
 
