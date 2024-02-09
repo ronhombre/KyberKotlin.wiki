@@ -12,7 +12,7 @@ As a Kotlin Multiplatform(KMM) library, KyberKotlin has many ways it can be inst
 
 ```groovy
 dependencies {
-    implementation 'asia.hombre:kyber:0.4.2'
+    implementation 'asia.hombre:kyber:0.4.3'
 }
 ```
 
@@ -22,7 +22,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("asia.hombre:kyber:0.4.2")
+    implementation("asia.hombre:kyber:0.4.3")
 }
 ```
 
@@ -62,7 +62,7 @@ Download a JAR file from [Releases](https://github.com/ronhombre/KyberKotlin/rel
 <dependency>
     <groupId>asia.hombre</groupId>
     <artifactId>kyber</artifactId>
-    <version>0.4.2</version>
+    <version>0.4.3</version>
 </dependency>
 ```
 
