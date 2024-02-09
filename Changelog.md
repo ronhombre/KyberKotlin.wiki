@@ -2,7 +2,11 @@
 
 * Update is from the master branch unless it has the suffix 'standard'
 
-## v0.4.3
+## v0.4.4
+
+* Fixed unexposed encapsulate() and decapsulate() methods in KyberAgreement.
+
+## v0.4.3 (BROKEN)
 
 * Added dependencies for pom file.
 * qodana.yaml for Code Analysis.
