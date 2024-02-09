@@ -2,6 +2,10 @@
 
 * Update is from the master branch unless it has the suffix 'standard'
 
+## v0.4.3
+
+* Added dependencies for pom file.
+* qodana.yaml for Code Analysis.
 
 ## v0.4.2
 
