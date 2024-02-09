@@ -2,6 +2,11 @@
 
 * Update is from the master branch unless it has the suffix 'standard'
 
+## v0.4.2
+
+* Faster.
+* Replaced SecureRandom.kt with a dedicated external library.
+
 ## v0.4.1
 
 * Faster.
