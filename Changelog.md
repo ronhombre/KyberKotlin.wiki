@@ -2,6 +2,17 @@
 
 * Update is from the master branch unless it has the suffix 'standard'
 
+## v0.4.1
+
+* Faster.
+* Removed all Double usages.
+* Fixed build.gradle.kts.
+* Reduced type conversions.
+* Q_HALF constant.
+* Optimized byteDecode().
+* Removed sumOf() and diffOf().
+* Longer test for Encrypt/Decrypt.
+
 ## v0.4.0
 
 * Edited some comments.
