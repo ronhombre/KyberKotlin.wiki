@@ -2,6 +2,10 @@
 
 * Update is from the master branch unless it has the suffix 'standard'
 
+## v0.4.7
+
+* Fixed unexposed KyberKeyGenerator.generate() static method for Java.
+
 ## v0.4.6
 
 * Fixed duplicate dependencies for dependents.
