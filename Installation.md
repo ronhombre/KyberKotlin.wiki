@@ -14,7 +14,7 @@ NOTE: if _implementation_ does not work, replace with _compile_.
 
 ```groovy
 dependencies {
-    implementation 'asia.hombre:kyber:0.4.4'
+    implementation 'asia.hombre:kyber:0.4.6'
 }
 ```
 
@@ -24,7 +24,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("asia.hombre:kyber:0.4.4")
+    implementation("asia.hombre:kyber:0.4.6")
 }
 ```
 
@@ -64,7 +64,7 @@ Download a JAR file from [Releases](https://github.com/ronhombre/KyberKotlin/rel
 <dependency>
     <groupId>asia.hombre</groupId>
     <artifactId>kyber</artifactId>
-    <version>0.4.4</version>
+    <version>0.4.6</version>
 </dependency>
 ```
 
