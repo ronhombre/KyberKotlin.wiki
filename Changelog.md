@@ -2,6 +2,15 @@
 
 * Update is from the master branch unless it has the suffix 'standard'
 
+## v0.4.6
+
+* Fixed duplicate dependencies for dependents.
+* jvmFullJar
+
+## v0.4.5
+
+* Zero-fill sensitive data to improve security.
+
 ## v0.4.4
 
 * Fixed unexposed encapsulate() and decapsulate() methods in KyberAgreement.
