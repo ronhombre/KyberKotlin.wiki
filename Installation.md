@@ -151,4 +151,4 @@ Of course, your output will vary, but these two output values should be 100% the
 
 If everything looks good, you may use KyberKotlin as you may deem fit. ~~Notice how Java code is more verbose than Kotlin code. I hate it.~~
 
-For more examples, visit our [Documentation](./Documentation) wiki page.
+For more examples, visit our [Documentation](https://kyber.hombre.asia) wiki page.
