@@ -1,14 +1,14 @@
 # KyberKotlin Documentation with Examples
 
-## [Kotlin](<./Kotlin Documentation>)
+## [Kotlin](https://kyber.hombre.asia)
 
-We support Kotlin and documentation is updated here first. If you can't find it in the others, please check here.
+We support Kotlin, and documentation is updated here first. If you can't find it in the others, please check here.
 
-## [Java/JVM](<./Java Documentation>)
+## [Java/JVM](https://kyber.hombre.asia)
 
 Java documentation is quite different compared to Kotlin's, but they are exchangeable. They simply use different names or an attribute will become a `get()` method in Java.
 
-## [KDocs](https://github.com/ronhombre/KyberKotlin/tree/master/docs)
+## [KDocs](https://kyber.hombre.asia)
 
 Kotlin equivalent of Javadocs. This has all the documentation for supported platforms.
 
