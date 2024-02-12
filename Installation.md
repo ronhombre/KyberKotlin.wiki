@@ -145,10 +145,10 @@ System.out.println(Arrays.toString(decapsSecretKey));
 [91, 119, -51, 71, -106, 30, -66, 47, 53, -7, -119, -38, -78, 61, -27, 44, -15, -47, -115, -92, -26, -120, 124, -17, -121, 83, 0, -57, -71, 118, 2, -31]
 ```
 
-Of course, your output will vary, but these two output values should be 100% the same for you. Otherwise, something went wrong. Please review the [Documentation](./Documentation) or [Open an issue](https://github.com/ronhombre/KyberKotlin/issues) for us to fix it.
+Of course, your output will vary, but these two output values should be 100% the same for you. Otherwise, something went wrong. Please review the [Documentation](https://kyber.hombre.asia) or [Open an issue](https://github.com/ronhombre/KyberKotlin/issues) for us to fix it.
 
 ## Conclusion
 
 If everything looks good, you may use KyberKotlin as you may deem fit. ~~Notice how Java code is more verbose than Kotlin code. I hate it.~~
 
-For more examples, visit our [Documentation](https://kyber.hombre.asia) wiki page.
+For more examples, visit our [Documentation](https://kyber.hombre.asia) website.
