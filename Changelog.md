@@ -2,6 +2,19 @@
 
 * Update is from the master branch unless it has the suffix 'standard'
 
+## v0.4.8
+
+* KDocs made for all methods, classes, and parameters.
+* Hid sensitive parameters for classes like KyberEncryptionKey.
+* Added new KDocs as javadocs. Deleted emptyjavadocs.zip.
+* Explicitly reset digests.
+* toHex(format: HexFormat) added.
+* Added explicitly @throws for methods using external methods that can throw exceptions.
+* Change size to length for KyberParameter find methods.
+* Explicitly say that Encapsulation Key size was invalid.
+* Removed testReturn for Native.
+* Explicitly define the gpg key to be used when signing.
+
 ## v0.4.7
 
 * Fixed unexposed KyberKeyGenerator.generate() static method for Java.
