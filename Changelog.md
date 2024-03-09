@@ -2,6 +2,14 @@
 
 * Update is from the master branch unless it has the suffix 'standard'
 
+## v0.4.10
+* Sealed KyberKeyGenerator class.
+* Updated keyBytes to 'internal' to prevent unwanted modifications.
+* Added explicit JvmName for parameters of KyberEncapsulationResult.
+
+## v0.4.9
+* BROKEN! I FORGOT TO RUN TEST CASES.
+
 ## v0.4.8
 
 * KDocs made for all methods, classes, and parameters.
