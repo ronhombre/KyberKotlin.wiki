@@ -14,7 +14,7 @@ NOTE: if _implementation_ does not work, replace with _compile_.
 
 ```groovy
 dependencies {
-    implementation 'asia.hombre:kyber:0.4.10'
+    implementation 'asia.hombre:kyber:0.5.1'
 }
 ```
 
@@ -24,7 +24,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("asia.hombre:kyber:0.4.10")
+    implementation("asia.hombre:kyber:0.5.1")
 }
 ```
 
@@ -64,16 +64,16 @@ Download a JAR file from [Releases](https://github.com/ronhombre/KyberKotlin/rel
 <dependency>
     <groupId>asia.hombre</groupId>
     <artifactId>kyber</artifactId>
-    <version>0.4.10</version>
+    <version>0.5.1</version>
 </dependency>
 ```
 
 ## MINGW/NATIVE (C#/C/C++)
-Download and extract `kyber-0.4.10-native-mingw-windows.zip` from [Releases](https://github.com/ronhombre/KyberKotlin/releases) and copy the contents inside your project.
+Download and extract `kyber-0.5.1-native-mingw-windows.zip` from [Releases](https://github.com/ronhombre/KyberKotlin/releases) and copy the contents inside your project.
 
 ## NPM JS
 ```
-npm i kyberkotlin@0.4.10
+npm i kyberkotlin@0.5.1
 ```
 
 ## Hello World for KyberKotlin
