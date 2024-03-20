@@ -2,6 +2,31 @@
 
 * Update is from the master branch unless it has the suffix 'standard'
 
+## v0.5.1
+* Removed explicit modulus and key length checks for encapsulation and decapsulation.
+* Moved modulus check to KyberEncryptionKey's init function.
+* Made value classes copyable.
+* Implemented .equals().
+* Implemented .hashCode().
+* Improved documentation.
+* Updated secure-random to 0.3.1 to fix bunjs issue.
+* Removed unneeded exception classes.
+* Improved security by copying mutable byte arrays to prevent malicious modifications.
+
+## v0.5.0
+* Raise version number from 0.4.10 to 0.5.0.
+* Include NPM package source.
+* Gradle build process for NPM.
+* Improved test cases for NPM.
+* Add custom footerMessage for Dokka.
+* Moved package.json to project directory as npm.json.
+* Updated my email in pom.xml.
+* Automated pom.xml updating of versions to always stay consistent with the Gradle build.
+* Moved version numbers into the gradle.properties file.
+* Updated dependencies.
+* Better build processes.
+
+
 ## v0.4.10
 * Sealed KyberKeyGenerator class.
 * Updated keyBytes to 'internal' to prevent unwanted modifications.
