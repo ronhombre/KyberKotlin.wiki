@@ -1,12 +1,14 @@
 # Welcome to the KyberKotlin repository
 
+> [!WARNING] This wiki is outdated.
+
 ## Get Started
 
 KyberKotlin is a serious project and special care and attention needs to be given to it just like having your own child. If you want to contribute, be prepared to be a parent! That goes the same way for using it. Users of the library must make sure they update regularly in order to mitigate security-related risks. Your child ~~KyberKotlin~~ needs to learn how to protect itself against bad people ~~hackers~~.
 
 ### Recommendations
 
-* Kotlin 1.9.20+
+* Kotlin 2.0.20+
 * Java 8+
 * Gradle 8.0+
 
