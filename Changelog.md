@@ -2,6 +2,43 @@
 
 * Update is from the master branch unless it has the suffix 'standard'
 
+## v1.0.0 (LATEST)
+* API improvements and removed deprecated methods and classes.
+* Finalized with the release of NIST FIPS 203 final document.
+* Uses the 1.0.0 version of KeccakKotlin.
+* Uses the 0.3.2 version of the KotlinCrypto/SecureRandom library.
+* Kotlin 2.0.20.
+
+## v0.9.0
+* Deprecated toHex(), toBase64(), toString(), KyberAgreement.encapsulate(), KyberAgreement().decapsulate, and the KyberAgreement class.
+* In preparation for the 1.0.0 release, the documentation has been updated to match NIST FIPS 203.
+
+## v0.8.1
+* Faster by 14-20% compared to previous version.
+* Optimized multiplyNTTs with Karatsuba Multiplication.
+* Optimized bitsToBytes and bytesToBits.
+* Reduced Barrett Reduction Operations in NTT and invNTT.
+* Lazy Montgomery Reduction.
+
+## v0.8.0
+* Updated keccak to 0.2.0 which greatly boosted performance by 50-70%! This performance difference is too big to stay in 0.7.x.
+
+## v0.7.1
+* Fix non-JvmStatic KyberAgreement.encapsulate.
+* Updated keccak to 0.1.3.
+
+## v0.7.0
+* Fix unable to use externally generated Kyber keys with KyberAgreement.
+* Breaking changes to KyberAgreement constructor and KyberAgreement.encapsulate() is now a static/companion method.
+
+## v0.6.1
+* Removed LittleEndians.
+* Fixed bug with zero filling in samplePolyCBD. The last byte was not getting zero filled.
+
+## v0.6.0
+* Replace KotlinCrypto SHA3 and SHAKE functions with KeccakKotlin.
+* Significant performance improvement!
+
 ## v0.5.1
 * Removed explicit modulus and key length checks for encapsulation and decapsulation.
 * Moved modulus check to KyberEncryptionKey's init function.
