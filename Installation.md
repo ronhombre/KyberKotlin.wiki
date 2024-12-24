@@ -1,12 +1,12 @@
 # Installing KyberKotlin
 
-As a Kotlin Multiplatform(KMM) library, KyberKotlin has many ways it can be installed. As of now, we support **JVM(Kotlin, Java, Android)**, **Native(C, C++, C#)**, and **JS(NPM)**.
+As a Kotlin Multiplatform(KMM) library, KyberKotlin has many ways in which it can be installed. As of now, we support **JVM(Kotlin, Java, Android)**, and **JS(NPM)**.
 
 ## JVM (Kotlin, Java, Android)
 
 **Requirements: JAVA 8+**
 
-NOTE: if _implementation_ does not work, replace with _compile_.
+NOTE: If _implementation_ does not work, replace it with _compile_.
 
 ### Gradle through Maven
 
@@ -230,6 +230,6 @@ Of course, your output will vary, but these two output values should be 100% the
 
 ## Conclusion
 
-If everything looks good, you may use KyberKotlin as you may deem fit. ~~Notice how Java code is more verbose than Kotlin code. I hate it.~~
+If everything looks good, you may use KyberKotlin as you deem fit. ~~Notice how Java code is more verbose than Kotlin code. I hate it.~~
 
 For a detailed documentation, visit our [Documentation](https://kyber.hombre.asia) website.
