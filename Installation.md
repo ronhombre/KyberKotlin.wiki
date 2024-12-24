@@ -14,7 +14,7 @@ NOTE: if _implementation_ does not work, replace with _compile_.
 
 ```groovy
 dependencies {
-    implementation 'asia.hombre:kyber:0.5.1'
+    implementation 'asia.hombre:kyber:1.0.0'
 }
 ```
 
@@ -24,37 +24,9 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("asia.hombre:kyber:0.5.1")
+    implementation("asia.hombre:kyber:1.0.0")
 }
 ```
-
-### Gradle as a JAR
-
-`build.gradle`
-
-```groovy
-dependencies {
-    implementation fileTree(dir: 'libs', include: ['*.jar'])
-}
-```
-
-**NOTE: If you already have this line of code, you can omit it and skip to copying the JAR file into the correct directory.**
-
-Download a JAR file from [Releases](https://github.com/ronhombre/KyberKotlin/releases) and copy it into `libs/` of your project directory. Bonus points if you can change the directory to wherever you want.
-
-### Gradle Kotlin as a JAR
-
-`build.gradle.kts`
-
-```kotlin
-dependencies {
-    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
-}
-```
-
-**NOTE: If you already have this line of code, you can omit it and skip to copying the JAR file into the correct directory.**
-
-Download a JAR file from [Releases](https://github.com/ronhombre/KyberKotlin/releases) and copy it into `libs/` of your project directory. Bonus points if you can change the directory to wherever you want.
 
 ### Maven
 
@@ -64,16 +36,13 @@ Download a JAR file from [Releases](https://github.com/ronhombre/KyberKotlin/rel
 <dependency>
     <groupId>asia.hombre</groupId>
     <artifactId>kyber</artifactId>
-    <version>0.5.1</version>
+    <version>1.0.0</version>
 </dependency>
 ```
 
-## MINGW/NATIVE (C#/C/C++)
-Download and extract `kyber-0.5.1-native-mingw-windows.zip` from [Releases](https://github.com/ronhombre/KyberKotlin/releases) and copy the contents inside your project.
-
 ## NPM JS
 ```
-npm i kyberkotlin@0.5.1
+npm i kyberkotlin@1.0.0
 ```
 
 ## Hello World for KyberKotlin
@@ -83,155 +52,161 @@ Now that you are done with the installation, you may move on to testing if the l
 ### Kotlin
 
 ```kotlin
-import asia.hombre.kyber.KyberAgreement
+import asia.hombre.kyber.KyberCipherText
+import asia.hombre.kyber.KyberEncapsulationKey
 import asia.hombre.kyber.KyberKeyGenerator
 import asia.hombre.kyber.KyberParameter
 
-//Generate keys
-//This would be done in their own systems
-val keyPairAlice = KyberKeyGenerator.generate(KyberParameter.ML_KEM_512)
-val keyPairBob = KyberKeyGenerator.generate(KyberParameter.ML_KEM_512)
+fun main() {
+    //Alice generates an ML-KEM Keypair containing a Decapsulation(Private) Key and an Encapsulation(Public) Key
+    val keyPairAlice = KyberKeyGenerator.generate(KyberParameter.ML_KEM_512)
 
-val agreementAlice = KyberAgreement(keyPairAlice)
+    //Alice sends the Encapsulation Key to Bob
+    val keyBytesToBob = keyPairAlice.encapsulationKey.fullBytes //You can convert this to any format
 
-//Bob sends his encapsulation key to Alice
-//Alice uses it to encapsulate a Secret Key
-val cipherTextAlice = agreementAlice.encapsulate(keyPairBob.encapsulationKey)
+    //Bob creates an instance of the Encapsulation Key from the bytes Alice sent
+    val aliceEncapsKey = KyberEncapsulationKey.fromBytes(keyBytesToBob)
+    //NOTE: Throws UnsupportedKyberVariantException or InvalidKyberKeyException if the bytes are corrupted or incorrect.
 
-val agreementBob = KyberAgreement(keyPairBob)
+    //Bob runs the encapsulation algorithm. Here, this is just a method you call
+    val encapsResult = aliceEncapsKey.encapsulate()
+    //The result contains both the Cipher Text and the Shared Secret Key
 
-//Alice sends the Cipher Text to Bob
-//Bob decapsulates the Cipher Text
-val secretKeyBob = agreementBob.decapsulate(cipherTextAlice.cipherText)
+    //Bob returns the Cipher Text to Alice
+    val cipherTextBytesToAlice = encapsResult.cipherText.fullBytes //You can convert this to any format
 
-//Alice generated the Secret Key
-println("[" + cipherTextAlice.secretKey.joinToString(", ") + "]")
-//Bob decapsulated the same Secret Key
-println("[" + secretKeyBob.joinToString(", ") + "]")
+    //Alice creates an instance of a Cipher Text from the bytes Bob responds with
+    val bobCipherText = KyberCipherText.fromBytes(cipherTextBytesToAlice)
+    //NOTE: Throws UnsupportedKyberVariantException if the bytes are corrupted or incorrect.
 
-//secretKeyBob == cipherTextAlice.secretKey
+    //Alice runs the decapsulation algorithm. Here, this is just a method you call
+    val decapsResult = keyPairAlice.decapsulationKey.decapsulate(bobCipherText)
+    //The returned value is the Shared Secret Key
+
+    //Alice generated the Secret Key
+    println("[" + encapsResult.sharedSecretKey.joinToString(", ") + "]")
+    //Bob decapsulated the same Secret Key
+    println("[" + decapsResult.joinToString(", ") + "]")
+
+    println(decapsResult.contentEquals(encapsResult.sharedSecretKey))
+
+    /* IMPORTANT NOTE:
+        In this library, Bob DOES NOT need to generate an ML-KEM Key Pair. Bob only needs to ENCAPSULATE and RETURN the
+    Cipher Text to Alice.
+
+        THE RESULT OF THIS LIBRARY MUST WORK WITH ALL ML-KEM SPECIFIED LIBRARIES. THUS, IT DOES NOT MATTER IF THE BOB
+    IN YOUR ARCHITECTURE OR SYSTEM USES KyberKotlin.
+     */
+}
 ```
 
 ### Java
 
 ```java
-import asia.hombre.kyber.KyberKeyGenerator;
-import asia.hombre.kyber.KyberKEMKeyPair;
-import asia.hombre.kyber.KyberParameter;
-import asia.hombre.kyber.KyberAgreement;
-import asia.hombre.kyber.KyberEncapsulationResult;
+import asia.hombre.kyber.*;
+import asia.hombre.kyber.exceptions.InvalidKyberKeyException;
+import asia.hombre.kyber.exceptions.UnsupportedKyberVariantException;
 
-//Generate keys
-//This would be done in their own systems
-KyberKEMKeyPair keyPairAlice = KyberKeyGenerator.generate(KyberParameter.ML_KEM_512);
-KyberKEMKeyPair keyPairBob = KyberKeyGenerator.generate(KyberParameter.ML_KEM_512);
+import java.util.Arrays;
 
-KyberAgreement agreementAlice = new KyberAgreement(keyPairAlice);
+public class JavaMain {
+    public static void main(String[] args) {
+        //Alice generates an ML-KEM Keypair containing a Decapsulation(Private) Key and an Encapsulation(Public) Key
+        KyberKEMKeyPair keyPairAlice = KyberKeyGenerator.generate(KyberParameter.ML_KEM_512);
 
-//Bob sends his encapsulation key to Alice
-//Alice uses it to encapsulate a Secret Key
-KyberEncapsulationResult encapsResult = agreementAlice.encapsulate(keyPairBob.getEncapsulationKey());
+        //Alice sends the Encapsulation Key to Bob
+        byte[] keyBytesToBob = keyPairAlice.getEncapsulationKey().getFullBytes(); //You can convert this to any format
 
-KyberAgreement agreementBob = new KyberAgreement(keyPairBob);
+        //Bob creates an instance of the Encapsulation Key from the bytes Alice sent
+        KyberEncapsulationKey aliceEncapsKey = null;
+        try {
+            aliceEncapsKey = KyberEncapsulationKey.fromBytes(keyBytesToBob);
+        } catch (UnsupportedKyberVariantException | InvalidKyberKeyException e) {
+            throw new RuntimeException(e); //TODO: Handle this gracefully.
+        }
 
-//Alice sends the Cipher Text to Bob
-//Bob decapsulates the Cipher Text
-byte[] decapsSecretKey = agreementBob.decapsulate(encapsResult.getCipherText());
+        //Bob runs the encapsulation algorithm. Here, this is just a method you call
+        KyberEncapsulationResult encapsResult = aliceEncapsKey.encapsulate();
+        //The result contains both the Cipher Text and the Shared Secret Key
 
-//Alice generated the Secret Key
-System.out.println(Arrays.toString(encapsResult.getSecretKey()));
-//Bob decapsulated the same Secret Key
-System.out.println(Arrays.toString(decapsSecretKey));
+        //Bob returns the Cipher Text to Alice
+        byte[] cipherTextBytesToAlice = encapsResult.getCipherText().getFullBytes(); //You can convert this to any format
 
-//encapsResult.getSecretKey() == decapsSecretKey
-```
+        //Alice creates an instance of a Cipher Text from the bytes Bob responds with
+        KyberCipherText bobCipherText = null;
+        try {
+            bobCipherText = KyberCipherText.fromBytes(cipherTextBytesToAlice);
+        } catch (UnsupportedKyberVariantException e) {
+            throw new RuntimeException(e); //TODO: Handle this gracefully.
+        }
 
-### C#
-```csharp
-using System.Runtime.InteropServices;
+        //Alice runs the decapsulation algorithm. Here, this is just a method you call
+        byte[] decapsResult = keyPairAlice.getDecapsulationKey().decapsulate(bobCipherText);
+        //The returned value is the Shared Secret Key
 
-//Use absolute path if relative does not work.
-const string dllName = "KyberKotlin.dll";
+        //Alice generated the Secret Key
+        System.out.println(Arrays.toString(encapsResult.getSharedSecretKey()));
+        //Bob decapsulated the same Secret Key
+        System.out.println(Arrays.toString(decapsResult));
 
-//Declare methods from the DLL.
-[DllImport(dllName, EntryPoint = "generateKeyPair")]
-static extern IntPtr generateKeyPair(int parameterId);
+        System.out.println(Arrays.equals(encapsResult.getSharedSecretKey(), decapsResult));
 
-[DllImport(dllName, EntryPoint = "getEncapsulationKeySize")]
-static extern int getEncapsulationKeySize(int parameterId);
+        /* IMPORTANT NOTE:
+            In this library, Bob DOES NOT need to generate an ML-KEM Key Pair. Bob only needs to ENCAPSULATE and RETURN the
+        Cipher Text to Alice.
 
-[DllImport(dllName, EntryPoint = "getDecapsulationKeySize")]
-static extern int getDecapsulationKeySize(int parameterId);
-
-[DllImport(dllName, EntryPoint = "getCipherTextSize")]
-static extern int getCipherTextSize(int parameterId);
-
-[DllImport(dllName, EntryPoint = "getSecretKeySize")]
-static extern int getSecretKeySize();
-
-[DllImport(dllName, EntryPoint = "encapsulate")]
-static extern IntPtr encapsulate(byte[] encapsulationKey, int parameterId);
-
-[DllImport(dllName, EntryPoint = "decapsulate")]
-static extern IntPtr decapsulate(byte[] decapsulationKey, byte[] cipherText, int parameterId);
-
-//Get sizes
-int encapsulationKeySize = getEncapsulationKeySize(0); //0 = 512, 1 = 768, 2 = 1024
-int decapsulationKeySize = getDecapsulationKeySize(0);
-int cipherTextSize = getCipherTextSize(0);
-
-//Generate Key Pair
-IntPtr keysPtr = generateKeyPair(0);
-
-byte[] encapsulationKey = new byte[encapsulationKeySize];
-byte[] decapsulationKey = new byte[decapsulationKeySize];
-
-Marshal.Copy(keysPtr, encapsulationKey, 0, encapsulationKey.Length);
-Marshal.Copy(keysPtr + encapsulationKey.Length, decapsulationKey, 0, decapsulationKey.Length);
-
-//Send encapsulation key to Bob
-//Bob encapsulates using it
-IntPtr cipherPtr = encapsulate(encapsulationKey, 0);
-
-//Bob receives the Secret Key
-byte[] secretKey = new byte[getSecretKeySize()];
-byte[] cipherText = new byte[cipherTextSize];
-
-Marshal.Copy(cipherPtr, secretKey, 0, secretKey.Length);
-Marshal.Copy(cipherPtr + secretKey.Length, cipherText, 0, cipherText.Length);
-
-//Bob sends the Cipher Text to Alice
-//Alice uses it to get a copy of the Secret Key
-IntPtr secretKeyPtr = decapsulate(decapsulationKey, cipherText, 0);
-
-//Alice's Copy of the Secret Key
-byte[] secretKey2 = new byte[getSecretKeySize()];
-
-Marshal.Copy(secretKeyPtr, secretKey2, 0, secretKey2.Length);
+            THE RESULT OF THIS LIBRARY MUST WORK WITH ALL ML-KEM SPECIFIED LIBRARIES. THUS, IT DOES NOT MATTER IF THE BOB
+        IN YOUR ARCHITECTURE OR SYSTEM USES KyberKotlin.
+         */
+    }
+}
 ```
 
 ### JS
 ```javascript
-const { KyberParameter, KyberKeyGenerator, KyberAgreement } = require("kyberkotlin").asia.hombre.kyber;
+const { KyberKeyGenerator, KyberParameter, KyberEncapsulationKey, KyberCipherText } = require("kyberkotlin").asia.hombre.kyber;
 
-//Generate keys
-let aliceKeypair = KyberKeyGenerator.Companion.generate(KyberParameter.ML_KEM_512);
-let bobKeypair = KyberKeyGenerator.Companion.generate(KyberParameter.ML_KEM_512);
+function sample() {
+    //Alice generates an ML-KEM Keypair containing a Decapsulation(Private) Key and an Encapsulation(Public) Key
+    let keyPairAlice = KyberKeyGenerator.generate(KyberParameter.ML_KEM_512)
 
-let aliceAgreement = new KyberAgreement(aliceKeypair);
-let bobAgreement = new KyberAgreement(bobKeypair);
+    //Alice sends the Encapsulation Key to Bob
+    let keyBytesToBob = keyPairAlice.encapsulationKey.fullBytes //You can convert this to any format
 
-//Bob encapsulates using Alice's encapsulation key
-let results = bobAgreement.encapsulate(aliceKeypair.encapsulationKey);
+    //Bob creates an instance of the Encapsulation Key from the bytes Alice sent
+    let aliceEncapsKey = KyberEncapsulationKey.Companion.fromBytes(keyBytesToBob)
+    //NOTE: Throws UnsupportedKyberVariantException or InvalidKyberKeyException if the bytes are corrupted or incorrect.
 
-let ciphertext = results.cipherText;
-let bobSecretKey = results.secretKey;
+    //Bob runs the encapsulation algorithm. Here, this is just a method you call
+    let encapsResult = aliceEncapsKey.encapsulate()
+    //The result contains both the Cipher Text and the Shared Secret Key
 
-//Bob sends the Cipher Text to Bob
-//Alice decapsulates the Cipher Text
-let aliceSecretKey = aliceAgreement.decapsulate(ciphertext);
+    //Bob returns the Cipher Text to Alice
+    let cipherTextBytesToAlice = encapsResult.cipherText.fullBytes //You can convert this to any format
 
-console.assert(contentEquals(aliceSecretKey, bobSecretKey), "Secret Keys does not match!");
+    //Alice creates an instance of a Cipher Text from the bytes Bob responds with
+    let bobCipherText = KyberCipherText.Companion.fromBytes(cipherTextBytesToAlice)
+    //NOTE: Throws UnsupportedKyberVariantException if the bytes are corrupted or incorrect.
+
+    //Alice runs the decapsulation algorithm. Here, this is just a method you call
+    let decapsResult = keyPairAlice.decapsulationKey.decapsulate(bobCipherText)
+    //The returned value is the Shared Secret Key
+
+    //Alice generated the Secret Key
+    console.log(encapsResult.sharedSecretKey)
+    //Bob decapsulated the same Secret Key
+    console.log(decapsResult)
+
+    console.log(contentEquals(encapsResult.sharedSecretKey, decapsResult))
+
+    /* IMPORTANT NOTE:
+        In this library, Bob DOES NOT need to generate an ML-KEM Key Pair. Bob only needs to ENCAPSULATE and RETURN the
+    Cipher Text to Alice.
+
+        THE RESULT OF THIS LIBRARY MUST WORK WITH ALL ML-KEM SPECIFIED LIBRARIES. THUS, IT DOES NOT MATTER IF THE BOB
+    IN YOUR ARCHITECTURE OR SYSTEM USES KyberKotlin.
+     */
+}
 
 //Simple check
 function contentEquals(a, b) {
@@ -240,6 +215,8 @@ function contentEquals(a, b) {
             return false;
     return true;
 }
+
+sample()
 ```
 
 ### Expected Similar Output:
