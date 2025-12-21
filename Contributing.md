@@ -6,7 +6,7 @@ Before contributing, please see the [Buildling](./Building) wiki page if you sti
 
 If you have an idea but do not have the time or ability to implement it, please see the [Feature Requests](<./Feature Requests>) wiki page for more information on how to do so.
 
-Before you go on and implement your feature, ask yourself **who needs it** first. If it's a niche feature, it won't be likely to be accepted and merged.
+Before you go on and implement your feature, ask yourself **who needs it** first. If it's a niche feature, it likely won't be accepted and merged.
 
 Submit a [Pull Request](https://github.com/ronhombre/KyberKotlin/pulls) with your code. It will be reviewed whenever someone is free. Please explain what it does.
 
