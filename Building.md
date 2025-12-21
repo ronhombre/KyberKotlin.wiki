@@ -6,15 +6,15 @@
   * [Amazon Corretto](https://docs.aws.amazon.com/corretto/latest/corretto-8-ug/downloads-list.html)
   * [Azul](https://www.azul.com/downloads/?version=java-8-lts&package=jdk#zulu)
   * [Oracle](https://www.oracle.com/java/technologies/javase/javase8-archive-downloads.html)
-* Kotlin 1.9.20+
+* Kotlin 2.2.21
 * Gradle 8.0+
   * Gradle 8.2
-    * For compatibility, use the same Gradle version we use.
+    * For compatibility, use the same Gradle version we use. (Though, you are free to test other Gradle versions. If there's any issues, please tell us!)
 * [Git](https://www.git-scm.com/downloads)
 
 ### Recommendations
 
-* [IntelliJ Idea / IntelliJ Community Edition](https://www.jetbrains.com/idea/download/)
+* [IntelliJ Idea Ultimate / IntelliJ Community Edition](https://www.jetbrains.com/idea/download/)
   - This is the IDE used to develop KyberKotlin. It's best you use it to have the same experience as the developers.
 
 ## Building
@@ -28,6 +28,9 @@ git clone https://github.com/ronhombre/KyberKotlin.git
 ```
 
 To clone *standard* branch:
+
+> [!NOTE]
+> I don't recommend this unless you are a researcher.
 
 ```bash
 git clone -b standard https://github.com/ronhombre/KyberKotlin.git
