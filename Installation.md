@@ -14,7 +14,7 @@ NOTE: If _implementation_ does not work, replace it with _compile_.
 
 ```groovy
 dependencies {
-    implementation 'asia.hombre:kyber:1.0.0'
+    implementation 'asia.hombre:kyber:2.0.1'
 }
 ```
 
@@ -24,7 +24,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("asia.hombre:kyber:1.0.0")
+    implementation("asia.hombre:kyber:2.0.1")
 }
 ```
 
@@ -36,13 +36,8 @@ dependencies {
 <dependency>
     <groupId>asia.hombre</groupId>
     <artifactId>kyber</artifactId>
-    <version>1.0.0</version>
+    <version>2.0.1</version>
 </dependency>
-```
-
-## NPM JS
-```
-npm i kyberkotlin@1.0.0
 ```
 
 ## Hello World for KyberKotlin
@@ -52,14 +47,14 @@ Now that you are done with the installation, you may move on to testing if the l
 ### Kotlin
 
 ```kotlin
+import asia.hombre.kyber.api.MLKEM_512
 import asia.hombre.kyber.KyberCipherText
 import asia.hombre.kyber.KyberEncapsulationKey
-import asia.hombre.kyber.KyberKeyGenerator
 import asia.hombre.kyber.KyberParameter
 
 fun main() {
     //Alice generates an ML-KEM Keypair containing a Decapsulation(Private) Key and an Encapsulation(Public) Key
-    val keyPairAlice = KyberKeyGenerator.generate(KyberParameter.ML_KEM_512)
+    val keyPairAlice = MLKEM_512().generate()
 
     //Alice sends the Encapsulation Key to Bob
     val keyBytesToBob = keyPairAlice.encapsulationKey.fullBytes //You can convert this to any format
@@ -103,7 +98,12 @@ fun main() {
 ### Java
 
 ```java
-import asia.hombre.kyber.*;
+import asia.hombre.kyber.api.MLKEM_512;
+import asia.hombre.kyber.DefaultRandomProvider;
+import asia.hombre.kyber.KyberCipherText;
+import asia.hombre.kyber.KyberEncapsulationKey;
+import asia.hombre.kyber.KyberEncapsulationResult;
+import asia.hombre.kyber.KyberKEMKeyPair;
 import asia.hombre.kyber.exceptions.InvalidKyberKeyException;
 import asia.hombre.kyber.exceptions.UnsupportedKyberVariantException;
 
@@ -112,13 +112,13 @@ import java.util.Arrays;
 public class JavaMain {
     public static void main(String[] args) {
         //Alice generates an ML-KEM Keypair containing a Decapsulation(Private) Key and an Encapsulation(Public) Key
-        KyberKEMKeyPair keyPairAlice = KyberKeyGenerator.generate(KyberParameter.ML_KEM_512);
+        KyberKEMKeyPair keyPairAlice = new MLKEM_512().generate();
 
         //Alice sends the Encapsulation Key to Bob
         byte[] keyBytesToBob = keyPairAlice.getEncapsulationKey().getFullBytes(); //You can convert this to any format
 
         //Bob creates an instance of the Encapsulation Key from the bytes Alice sent
-        KyberEncapsulationKey aliceEncapsKey = null;
+        KyberEncapsulationKey aliceEncapsKey;
         try {
             aliceEncapsKey = KyberEncapsulationKey.fromBytes(keyBytesToBob);
         } catch (UnsupportedKyberVariantException | InvalidKyberKeyException e) {
@@ -126,14 +126,14 @@ public class JavaMain {
         }
 
         //Bob runs the encapsulation algorithm. Here, this is just a method you call
-        KyberEncapsulationResult encapsResult = aliceEncapsKey.encapsulate();
+        KyberEncapsulationResult encapsResult = aliceEncapsKey.encapsulate(DefaultRandomProvider.INSTANCE);
         //The result contains both the Cipher Text and the Shared Secret Key
 
         //Bob returns the Cipher Text to Alice
         byte[] cipherTextBytesToAlice = encapsResult.getCipherText().getFullBytes(); //You can convert this to any format
 
         //Alice creates an instance of a Cipher Text from the bytes Bob responds with
-        KyberCipherText bobCipherText = null;
+        KyberCipherText bobCipherText;
         try {
             bobCipherText = KyberCipherText.fromBytes(cipherTextBytesToAlice);
         } catch (UnsupportedKyberVariantException e) {
@@ -160,63 +160,6 @@ public class JavaMain {
          */
     }
 }
-```
-
-### JS
-```javascript
-const { KyberKeyGenerator, KyberParameter, KyberEncapsulationKey, KyberCipherText } = require("kyberkotlin").asia.hombre.kyber;
-
-function sample() {
-    //Alice generates an ML-KEM Keypair containing a Decapsulation(Private) Key and an Encapsulation(Public) Key
-    let keyPairAlice = KyberKeyGenerator.generate(KyberParameter.ML_KEM_512)
-
-    //Alice sends the Encapsulation Key to Bob
-    let keyBytesToBob = keyPairAlice.encapsulationKey.fullBytes //You can convert this to any format
-
-    //Bob creates an instance of the Encapsulation Key from the bytes Alice sent
-    let aliceEncapsKey = KyberEncapsulationKey.Companion.fromBytes(keyBytesToBob)
-    //NOTE: Throws UnsupportedKyberVariantException or InvalidKyberKeyException if the bytes are corrupted or incorrect.
-
-    //Bob runs the encapsulation algorithm. Here, this is just a method you call
-    let encapsResult = aliceEncapsKey.encapsulate()
-    //The result contains both the Cipher Text and the Shared Secret Key
-
-    //Bob returns the Cipher Text to Alice
-    let cipherTextBytesToAlice = encapsResult.cipherText.fullBytes //You can convert this to any format
-
-    //Alice creates an instance of a Cipher Text from the bytes Bob responds with
-    let bobCipherText = KyberCipherText.Companion.fromBytes(cipherTextBytesToAlice)
-    //NOTE: Throws UnsupportedKyberVariantException if the bytes are corrupted or incorrect.
-
-    //Alice runs the decapsulation algorithm. Here, this is just a method you call
-    let decapsResult = keyPairAlice.decapsulationKey.decapsulate(bobCipherText)
-    //The returned value is the Shared Secret Key
-
-    //Alice generated the Secret Key
-    console.log(encapsResult.sharedSecretKey)
-    //Bob decapsulated the same Secret Key
-    console.log(decapsResult)
-
-    console.log(contentEquals(encapsResult.sharedSecretKey, decapsResult))
-
-    /* IMPORTANT NOTE:
-        In this library, Bob DOES NOT need to generate an ML-KEM Key Pair. Bob only needs to ENCAPSULATE and RETURN the
-    Cipher Text to Alice.
-
-        THE RESULT OF THIS LIBRARY MUST WORK WITH ALL ML-KEM SPECIFIED LIBRARIES. THUS, IT DOES NOT MATTER IF THE BOB
-    IN YOUR ARCHITECTURE OR SYSTEM USES KyberKotlin.
-     */
-}
-
-//Simple check
-function contentEquals(a, b) {
-    for(let i = 0; i < a.length; i++)
-        if(a[i] !== b[i])
-            return false;
-    return true;
-}
-
-sample()
 ```
 
 ### Expected Similar Output:
