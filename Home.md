@@ -6,9 +6,9 @@ KyberKotlin is a serious project, and special care and attention needs to be giv
 
 ### Recommendations
 
-* Kotlin 2.0.20+ (Preferably. Will work with older Kotlin versions.)
+* Kotlin 2.2.21 (Preferably. Will work with older Kotlin versions.)
 * Java 8+ (Has not been tested below Java 8. It may work at your own risk.)
-* Gradle 8.0+ (Has only been tested with Gradle 8 and up.)
+* Gradle 8.0+ (Should work with any Gradle Version)
 
 ### [Installation](./Installation)
 
@@ -26,19 +26,23 @@ All the source codes for KyberKotlin are readily available in the repository. Yo
 
 There are two releasing branches for KyberKotlin; "standard" and "master". These two have different yet similar code bases. They do the same thing, but they do it differently.
 
+> [!NOTE]
+> At the moment, the standard branch has not been updated. It still follows the initial public draft.
+
 ### Standard
 
-* Follows [NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/ipd) Standard.
+* Follows [NIST FIPS 203 ipd](https://csrc.nist.gov/pubs/fips/203/ipd) Standard.
 * No optimizations.
 * Less secure.
 
-The "standard" branch best suits those who want to implement or study NIST FIPS 203 as it works out of the box.
+The "standard" branch best suits those who want to implement or study NIST FIPS 203 ipd as it works out of the box.
 
 ### Master
 
-* Works like [NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/ipd).
+* Works like [NIST FIPS 203 Final](https://csrc.nist.gov/pubs/fips/203/final).
 * Greatly optimized.
 * Security fixes.
+* Before any changes are released, this is tested against Bouncy Castle's Java implemention of ML-KEM 1 million times or more for each parameter set.
 
 The "master" branch is best suited for real-world use cases as it is faster and better in every way. The downside is that "master" code is harder to read as optimization and security fixes are added.
 
